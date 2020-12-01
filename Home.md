@@ -2,7 +2,8 @@ Welcome to the Bebop wiki!
 
 Bebop is a schema-based binary serialization technology, similar to Protocol Buffers or MessagePack.
 
-You write "schemas" describing the messages in your distributed or networked app. Then, you feed them to the Bebop compiler, `bebopc`. It decides how to represent them in binary, and generates `encode` and `decode` methods in your favorite programming language.
+## How does it work?
+First, you write _schemas_ describing the messages in your distributed or networked app. Then, you feed them to the Bebop compiler, `bebopc`. It decides how to represent them in binary, and generates `encode` and `decode` methods in your favorite programming language.
 
 Bebop aims to be both efficient and simple. It makes some assumptions to strike this balance: for example, that you're always interested in decoding entire messages at once, that you'll never remove fields from messages, and that you're not interested in micro-managing the memory layout yourself.
 
