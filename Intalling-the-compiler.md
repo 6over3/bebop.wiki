@@ -25,4 +25,7 @@ xattr -d com.apple.quarantine bebopc 2>/dev/null || true
 # Add this location to the path.
 export PATH=$PATH:$(pwd)
 ```
+
 Now you can run `bebopc` from anywhere to invoke the compiler.
+
+These instructions will still work on Apple Silicon using [Rosetta](https://developer.apple.com/documentation/apple_silicon/about_the_rosetta_translation_environment).
