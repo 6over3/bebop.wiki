@@ -67,6 +67,6 @@ public void OnMessage(byte[] data) {
   BebopMirror.HandleRecord(networkMessage.IncomingRecordData, networkMessage.IncomingOpcode, stateObject);
 }
 ```
-
-Note: **If your `RecordHandler` is non-static the Bebop runtime will create a new instance of that class and hold onto the reference.**
-Note: **Bound methods currently cannot return any values and use an event driven pattern. Invoked methods do not block.**
+Notes:
+- **If your `RecordHandler` is non-static the Bebop runtime will create a new instance of that class and hold onto the reference.**
+- **Bound methods currently cannot return any values and use an event driven pattern. Invoked methods do not block.**
