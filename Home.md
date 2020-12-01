@@ -12,6 +12,7 @@ In particular, Bebop tries to be a good fit for client–server or distributed w
 You can read more in our [blog post] (TODO link).
 
 ## Getting started
+* [[Intalling the compiler]]
 * [[Getting started with TypeScript]]
 * [[Getting started with C#]]
 
