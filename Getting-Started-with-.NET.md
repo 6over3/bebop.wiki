@@ -38,3 +38,35 @@ When the `<Bebop>` item group is present in your project all schemas that match 
 
 Any issues encountered while compiling your schemas can now also be inspected from the error list.
 ![](https://i.imgur.com/LJytm8L.png)
+
+# Using Bebop Mirroring
+
+Mirroring is a Bebop feature supported by the .NET runtime implementation that allows for records to be access and handled dynamically. For instance, you can define a class as a `RecordHandler` and bind it's methods to be invoked whenever a record of a certain type is decoded.
+
+```csharp
+    [RecordHandler]
+    public class ExampleHandler
+    {
+
+        [BindRecord(typeof(BebopRecord<ChatMessage>))]
+        public async Task HandleChat(object state, ChatMessage chat)
+        {
+            ...
+        }
+    }
+```
+Arbitrary data can then be decoded dynamically by leveraging the records opcode, and the method bound to it is fired.
+
+```csharp
+// fired when a message is received from the network.
+public void OnMessage(byte[] data) {
+  // decodes our network messages
+  var networkMessage = NetworkMessage.Decode(data);
+  // decodes and invokes the handler (if any) for the decoded record
+  // if the record is ChatMessage then HandleChat is invoked..
+  BebopMirror.HandleRecord(networkMessage.IncomingRecordData, networkMessage.IncomingOpcode, stateObject);
+}
+```
+
+Note: **If your `RecordHandler` is non-static the Bebop runtime will create a new instance of that class and hold onto the reference.**
+Note: **Bound methods currently cannot return any values and use an event driven pattern. Invoked methods do not block.**
