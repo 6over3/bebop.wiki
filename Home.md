@@ -4,7 +4,7 @@ Bebop is a schema-based binary serialization technology, similar to Protocol Buf
 
 Bebop aims to be both efficient and simple. It makes some assumptions to strike this balance: for example, that you're always interested in decoding entire messages at once, that you'll never remove fields from messages, and that you're not interested in micro-managing the memory layout yourself.
 
-In particular, Bebop tries to be a good fit for client–server or distributed web apps that need something faster, more concise, and more type-safe than JSON or MessagePack.
+In particular, Bebop tries to be a good fit for client–server or distributed web apps that need something faster, more concise, and more type-safe than JSON or MessagePack while also avoiding the complexity of Protocol and Flat Buffers.
 
 You can read more in our [blog post] (TODO link).
 
