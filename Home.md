@@ -14,7 +14,7 @@ First, you write _schemas_ describing the messages in your distributed or networ
 ## Getting started
 * [[Installing the compiler]]
 * [[Getting started with .NET]]
-* [[Getting started with C#]]
+* [[Getting started with TypeScript]]
 
 ## Documentation
 * [[Writing Bebop schemas]]
