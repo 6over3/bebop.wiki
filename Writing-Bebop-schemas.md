@@ -1,6 +1,6 @@
 Bebop schemas are written in the custom Bebop Schema Language, which this page documents.
 
-# Syntax
+## Definition syntax
 
 A Bebop schema consists of a series of **definitions**, each introduced by a keyword, followed by a name and a description in curly braces. Here is an example schema, demonstrating the three kinds of definition Bebop accepts: 
 
@@ -31,10 +31,55 @@ Let's go over each of these.
    1. You're free to add new constants to an `enum` at any point in the future.
 
 1. A `struct` defines an aggregation of "fields", containing typed values in a fixed order. All values are always present. It is used much like a `struct` in C.
-   1. The binary representation of a `struct` is simply that of all field values in order.
+   1. The binary representation of a `struct` is simply that of all field values in order. It's more compact and efficient than `message`.
    1. When you define a `struct`, you're promising to never add or remove fields from it.  
       (If this turns out to be necessary, you'll have to define a `struct MyStructV2` and deprecate the old `struct MyStruct`.)
 
 1. A `message` defines an indexed aggregation of fields containing typed values, each of which may be absent.
    1. In the binary representation of a `message`, the message is prefixed with its length, and each field is prefixed with its index.
-   1. It's okay to add fields to a `message` with new indices later — in fact, this is the whole point of `message`. When an unrecognized field index is encountered in the process of decoding a `message`, it is skipped over.
+   1. It's okay to add fields to a `message` with new indices later — in fact, this is the whole point of `message`. (When an unrecognized field index is encountered in the process of decoding a `message`, it is skipped over. This allows for compatibility with versions of your app that use an older version of the schema.)
+
+When talking about Bebop, the word "**record**" is used to mean "either a `struct` or a `message`".
+
+As you can see, `;` is used to separate items in a definition, and a field is specified by a _type name_ and a _variable name_.
+
+## Types
+The following types are built-ins:
+
+| Name | Description |
+|---|---|
+| `bool` | A Boolean value, true or false. |
+| `byte` | An unsigned 8-bit integer. |
+| `uint16` | An unsigned 16-bit integer. |
+| `int16` | A signed 16-bit integer. |
+| `uint32` | An unsigned 32-bit integer. |
+| `int32` | A signed 32-bit integer. |
+| `uint64` | An unsigned 64-bit integer. |
+| `int64` | A signed 64-bit integer. |
+| `float32` | A 32-bit IEEE [single-precision floating point number](https://en.wikipedia.org/wiki/Single-precision_floating-point_format). |
+| `float64` | A 64-bit IEEE [double-precision floating point number](https://en.wikipedia.org/wiki/Double-precision_floating-point_format).  |
+| `string` | A UTF-8-encoded string. |
+| `guid` | A [GUID](https://en.wikipedia.org/wiki/Universally_unique_identifier). |
+| `date` | A [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) date / timestamp. |
+| `T[]` | A length-prefixed array of `T` values. `array[T]` is an alias. |
+| `map[T1, T2]` | A map, as a length-prefixed array of (`T1`, `T2`) association pairs. |
+
+## Annotations
+
+### The `deprecated` annotation
+Use `[deprecated("We no longer use this")]` before a field or definition to mark it as deprecated. This notice will be copied into the generated code.
+
+### Opcodes
+Use `[opcode(0x12345678)]` before a record definition to associate an identifying "opcode" with it. You can also use a [4-byte ASCII string](https://en.wikipedia.org/wiki/FourCC) as an opcode: `[opcode("Ping")]`.
+
+Strictly speaking, Bebop is not opinionated about what you do with these opcodes. But you may find it useful to send this kind of thing over the wire:
+
+    12 34 56 78     03 00 00 00 18 00 ...
+    [4-byte opcode] [Bebop-encoded data]
+
+And use the 4-byte opcode to decide which decoder/handler to dispatch the rest of the packet to.
+
+## Comments
+As in many C-like languages, `//` starts a comment until the end of the line, whereas `/*` and `*/` delimit a block comment.
+
+If a comment is placed directly before a field specification (`/* like so */ int32 x;`) or before a definition (`/* like so */ struct S { ... }`), that comment will be copied over as "documentation" to the corresponding bit of generated code.
