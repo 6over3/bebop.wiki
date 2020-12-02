@@ -79,6 +79,8 @@ Strictly speaking, Bebop is not opinionated about what you do with these opcodes
 
 And use the 4-byte opcode to decide which decoder/handler to dispatch the rest of the packet to.
 
+All the compiler does is check that no opcode is used twice, and add something like `class Foo { const int Opcode = 0x12345678; ... }` in the generated code for you to use in your dispatching code.
+
 ## Comments
 As in many C-like languages, `//` starts a comment until the end of the line, whereas `/*` and `*/` delimit a block comment.
 
