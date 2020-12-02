@@ -82,9 +82,17 @@ The following types are built-ins:
 | `T[]` | A length-prefixed array of `T` values. `array[T]` is an alias. |
 | `map[T1, T2]` | A map, as a length-prefixed array of (`T1`, `T2`) association pairs. |
 
+You may also use user-defined types (`enum`s and other records) as field types.
+
+A string is stored as a length-prefixed array of bytes. All length-prefixes are 32-bit unsigned integers, which means the maximum number of bytes in a string, or entries in an array or map, is about 4 billion (2^32).
+
+A `guid` is stored as 16 bytes, in [Guid.ToByteArray](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tobytearray?view=net-5.0) order.
+
+A `date` is stored as a 64-bit integer amount of “ticks” since 00:00:00 UTC on January 1 of year 1 A.D. in the Gregorian calendar, where a “tick” is 100 nanoseconds.
+
 ## Annotations
 
-### The `deprecated` annotation
+### The “deprecated” annotation
 Use `[deprecated("We no longer use this")]` before a field or definition to mark it as deprecated. This notice will be copied into the generated code.
 
 ### Opcodes
