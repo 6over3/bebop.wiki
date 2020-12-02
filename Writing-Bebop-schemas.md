@@ -95,7 +95,7 @@ A `date` is stored as a 64-bit integer amount of “ticks” since 00:00:00 UTC 
 ## Annotations
 
 ### The “deprecated” annotation
-Use `[deprecated("We no longer use this")]` before a field or definition to mark it as deprecated. This notice will be copied into the generated code.
+Use `[deprecated("We no longer use this")]` before a field. When encoding a `message` deprecated fields are skipped. A notice will also be copied into the generated code.
 
 ### Opcodes
 Use `[opcode(0x12345678)]` before a record definition to associate an identifying "opcode" with it. You can also use a [4-byte ASCII string](https://en.wikipedia.org/wiki/FourCC) as an opcode: `[opcode("Ping")]`.
