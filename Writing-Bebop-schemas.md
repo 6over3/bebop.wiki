@@ -59,7 +59,7 @@ A `message` defines an indexed aggregation of fields containing typed values, ea
 ### Notes
 When talking about Bebop, the word "**record**" is used to mean "either a `struct` or a `message`".
 
-In any definition, `;` is used to separate items. and a field is specified by a _type name_ and a _variable name_.
+In any definition, `;` is used to delimit items. In a record definition, each field is specified by giving the name of the type of the field, followed by the name of the field, followed by `;`.
 
 ## Types
 The following types are built-ins:
