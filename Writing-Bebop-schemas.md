@@ -46,6 +46,8 @@ A `struct` defines an aggregation of "fields", containing typed values in a fixe
 > 
 > * When you define a `struct`, you're promising to never add or remove fields from it.  
 >   (If this turns out to be necessary, you'll have to define a `struct MyStructV2` and deprecate the old `struct MyStruct`.)
+>
+> * When you define a struct with the `readonly` modifier the Bebop compiler guarantees that it's values cannot be modified or updated after decoding takes place. Use this to ensure data integrity when marshalling between language domains.
 
 ### Message
 A `message` defines an indexed aggregation of fields containing typed values, each of which may be absent. It might correspond to something like a `class` in Java, or a JSON object.
