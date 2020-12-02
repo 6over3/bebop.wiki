@@ -12,8 +12,8 @@ You can read more in our [blog post] (TODO link).
 First, you write _schemas_ describing the messages in your distributed or networked app. Then, you feed them to the Bebop compiler, `bebopc`. It decides how to represent them in binary, and generates `encode` and `decode` methods for this binary format in your favorite programming language.
 
 ## Getting started
-* [[Intalling the compiler]]
-* [[Getting started with TypeScript]]
+* [[Installing the compiler]]
+* [[Getting started with .NET]]
 * [[Getting started with C#]]
 
 ## Documentation
