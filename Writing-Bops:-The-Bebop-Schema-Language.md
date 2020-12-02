@@ -105,7 +105,7 @@ Strictly speaking, Bebop is not opinionated about what you do with these opcodes
     12 34 56 78     03 00 00 00 18 00 ...
     [4-byte opcode] [Bebop-encoded data]
 
-And use the 4-byte opcode to decide which decoder/handler to dispatch the rest of the packet to.
+And use the 4-byte opcode to decide which decoder/handler to dispatch the rest of the packet to. For more information see [Mirrors](https://github.com/RainwayApp/bebop/wiki/Getting-Started-with-.NET#using-bebop-mirroring).
 
 All the compiler does is check that no opcode is used twice, and add something like `class Foo { const int Opcode = 0x12345678; ... }` in the generated code for you to use in your dispatching code.
 
