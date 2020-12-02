@@ -23,25 +23,43 @@ message Song {
 }
 ```
 
-Let's go over each of these.
+Let's go over each of these:
 
-1. An `enum` defines a type that acts as a wrapper around `uint32`, with certain named constants, each having a corresponding underlying integer value. It is used much like an `enum` in C.
-   1. Unlike in C, all constants must be explicitly given an integer literal value.
-   1. You should never remove a constant from an `enum` definition. Instead, put `[deprecated("reason here")]` in front of the name.
-   1. You're free to add new constants to an `enum` at any point in the future.
+### Enum
+An `enum` defines a type that acts as a wrapper around `uint32`, with certain named constants, each having a corresponding underlying integer value. It is used much like an `enum` in C.
 
-1. A `struct` defines an aggregation of "fields", containing typed values in a fixed order. All values are always present. It is used much like a `struct` in C.
-   1. The binary representation of a `struct` is simply that of all field values in order. It's more compact and efficient than `message`.
-   1. When you define a `struct`, you're promising to never add or remove fields from it.  
-      (If this turns out to be necessary, you'll have to define a `struct MyStructV2` and deprecate the old `struct MyStruct`.)
+> The syntax is: `enum Flavor { Vanilla = 1; Chocolate = 2; Mint = 3; }`.
+> 
+> * Unlike in C, all constants must be explicitly given an integer literal value.
+>
+> * You should never remove a constant from an `enum` definition. Instead, put `[deprecated("reason here")]` in front of the name.
+>
+> * You're free to add new constants to an `enum` at any point in the future.
 
-1. A `message` defines an indexed aggregation of fields containing typed values, each of which may be absent.
-   1. In the binary representation of a `message`, the message is prefixed with its length, and each field is prefixed with its index.
-   1. It's okay to add fields to a `message` with new indices later — in fact, this is the whole point of `message`. (When an unrecognized field index is encountered in the process of decoding a `message`, it is skipped over. This allows for compatibility with versions of your app that use an older version of the schema.)
+### Struct
+A `struct` defines an aggregation of "fields", containing typed values in a fixed order. All values are always present. It is used much like a `struct` in C.
 
+> The syntax is: `struct Point { int32 x; int32 y; }`.
+>
+> * The binary representation of a `struct` is simply that of all field values in order.  
+>   This means it's more compact and efficient than `message`.
+> 
+> * When you define a `struct`, you're promising to never add or remove fields from it.  
+>   (If this turns out to be necessary, you'll have to define a `struct MyStructV2` and deprecate the old `struct MyStruct`.)
+
+### Message
+A `message` defines an indexed aggregation of fields containing typed values, each of which may be absent. It might correspond to something like a `class` in Java, or a JSON object.
+
+> The syntax is: `message Song { string title = 1; uint16 year = 2; }` — note the indices.
+>
+> * In the binary representation of a `message`, the message is prefixed with its length, and each field is prefixed with its index.
+>
+> * It's okay to add fields to a `message` with new indices later — in fact, this is the whole point of `message`. (When an unrecognized field index is encountered in the process of decoding a `message`, it is skipped over. This allows for compatibility with versions of your app that use an older version of the schema.)
+
+### Notes
 When talking about Bebop, the word "**record**" is used to mean "either a `struct` or a `message`".
 
-As you can see, `;` is used to separate items in a definition, and a field is specified by a _type name_ and a _variable name_.
+In any definition, `;` is used to separate items. and a field is specified by a _type name_ and a _variable name_.
 
 ## Types
 The following types are built-ins:
