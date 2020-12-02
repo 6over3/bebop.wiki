@@ -78,7 +78,7 @@ The following types are built-ins:
 | `int64` | A signed 64-bit integer. |
 | `float32` | A 32-bit IEEE [single-precision floating point number](https://en.wikipedia.org/wiki/Single-precision_floating-point_format). |
 | `float64` | A 64-bit IEEE [double-precision floating point number](https://en.wikipedia.org/wiki/Double-precision_floating-point_format).  |
-| `string` | A UTF-8-encoded string. |
+| `string` | A length-prefixed UTF-8-encoded string. |
 | `guid` | A [GUID](https://en.wikipedia.org/wiki/Universally_unique_identifier). |
 | `date` | A [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) date / timestamp. |
 | `T[]` | A length-prefixed array of `T` values. `array[T]` is an alias. |
