@@ -17,9 +17,9 @@ struct Performer {
 }
 
 message Song {
-    string title = 1;
-    uint16 year = 2;
-    Performer[] performers = 3;
+    1 -> string title;
+    2 -> uint16 year;
+    3 -> Performer[] performers;
 }
 ```
 
@@ -52,7 +52,7 @@ A `struct` defines an aggregation of "fields", containing typed values in a fixe
 ### Message
 A `message` defines an indexed aggregation of fields containing typed values, each of which may be absent. It might correspond to something like a `class` in Java, or a JSON object.
 
-> The syntax is: `message Song { string title = 1; uint16 year = 2; }` — note the indices.
+> The syntax is: `message Song { 1 -> string title; 2 -> uint16 year; }` — note the indices before each field.
 >
 > * In the binary representation of a `message`, the message is prefixed with its length, and each field is prefixed with its index.
 >
