@@ -92,9 +92,9 @@ A `guid` is stored as 16 bytes, in [Guid.ToByteArray](https://docs.microsoft.com
 
 A `date` is stored as a 64-bit integer amount of “ticks” since 00:00:00 UTC on January 1 of year 1 A.D. in the Gregorian calendar, where a “tick” is 100 nanoseconds.
 
-## Annotations
+## Attributes 
 
-### The “deprecated” annotation
+### The “deprecated” attribute
 Use `[deprecated("We no longer use this")]` before a field. When encoding a `message` deprecated fields are skipped. A notice will also be copied into the generated code.
 
 ### Opcodes
