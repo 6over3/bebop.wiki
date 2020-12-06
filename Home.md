@@ -17,4 +17,4 @@ First, you write _schemas_ describing the messages in your distributed or networ
 * [[Getting started with TypeScript]]
 
 ## Documentation
-* [[Writing Bebop schemas]]
+* [[Writing Bops: The Bebop Schema Language]]
