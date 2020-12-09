@@ -20,7 +20,7 @@ npm install bebop
 Write a schema, and compile it into TypeScript:
 
 ```sh
-echo 'message Musician { 1-> string name; 2->uint16 age; }' > musician.bop
+echo 'message Musician { 1-> string name; 2 -> uint16 age; }' > musician.bop
 bebopc --lang ts --files musician.bop --out schemas.ts
 ```
 
