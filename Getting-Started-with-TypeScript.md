@@ -1,5 +1,3 @@
-> ⚠️ Heads up! This tutorial assumes you've installed the compiler, `bebopc`, and it's on your PATH. If you haven't yet, go to [[Installing the compiler]] first.
-
 Suppose you have a little TypeScript project set up with `npm`.
 
 ```sh
@@ -11,17 +9,37 @@ npm install @types/node
 tsc --init --target esnext
 ```
 
-Add the Bebop runtime as a dependency:
+Add the Bebop runtime as a dependency and the Bebop compiler as a dev dependency:
 
 ```sh
 npm install bebop
+npm install --save-dev bebop-tools
 ```
 
 Write a schema, and compile it into TypeScript:
 
 ```sh
 echo 'message Musician { 1-> string name; 2 -> uint16 age; }' > musician.bop
-bebopc --lang ts --files musician.bop --out schemas.ts
+
+```
+Open your package.json and add a task to the `"scripts"` field:
+```json
+...
+"scripts": {
+    "compile-bebop": "bebopc --files musician.bop --ts schemas.ts"
+}
+...
+```
+Or even better, add a [bebop.json](https://github.com/RainwayApp/bebop/wiki/bebop.json-configuration) to configure your project. Then your script will look like this:
+```json
+...
+"scripts": {
+    "compile-bebop": "bebopc --config"
+}
+...
+```
+```sh
+npm run compile-bebop
 ```
 
 Write and run code using your schema:
