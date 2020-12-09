@@ -6,7 +6,7 @@ Bebop aims to be both efficient and simple. It makes some assumptions to strike 
 
 In particular, Bebop tries to be a good fit for client–server or distributed web apps that need something faster, more concise, and more type-safe than JSON or MessagePack while also avoiding the complexity of Protocol and Flat Buffers.
 
-You can read more in our [blog post] (TODO link).
+You can read more in our [blog post](https://rainway.com/blog/2020/12/09/bebop-an-efficient-schema-based-binary-serialization-format/).
 
 ## How does it work?
 First, you write _schemas_ describing the messages in your distributed or networked app. Then, you feed them to the Bebop compiler, `bebopc`. It decides how to represent them in binary, and generates `encode` and `decode` methods for this binary format in your favorite programming language.
