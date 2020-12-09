@@ -30,14 +30,14 @@ Inside of your project file add a new `ItemGroup`
 
 ```
 <ItemGroup>
-  <Bebop Include="**/*.bop" OutputDir="./Models/" OutputFile="IpcModels.g.cs" Generator="cs" Namespace="RainwayIPC.Models" />
+  <Bebop Include="**/*.bop" OutputDir="./Models/" OutputFile="IpcModels.g.cs" Namespace="RainwayIPC.Models" />
 </ItemGroup>
 ```
 
 When the `<Bebop>` item group is present in your project all schemas that match the provided `Include` path are compiled in accordance with the output parameters defined whenever you build your project (meaning that schema changes reflect immediately in your project.)
 
 Any issues encountered while compiling your schemas can now also be inspected from the error list.
-![](https://i.imgur.com/LJytm8L.png)
+![](https://i.imgur.com/H5jTYtJ.png)
 
 # Using Bebop Mirroring
 
