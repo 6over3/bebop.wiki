@@ -16,7 +16,7 @@ Enum values are encoded by their `uint32` underlying value. (If you define `enum
 Arrays (`T[]`) are encoded as a `uint32` number of members, followed by that many encodings of `T` concatenated together.
 
 ### Maps
-Maps (`map[K, V]`) are encoded as a `uint32` member of members, followed by that many pairs of a `K` followed by a `V`.
+Maps (`map[K, V]`) are encoded as a `uint32` number of key-value pairs, followed by that many pairs of a `K` followed by a `V`.
 
 ### Strings
 Strings are encoded as a `uint32` number of bytes, followed by that many bytes of [UTF-8](https://en.wikipedia.org/wiki/UTF-8).
