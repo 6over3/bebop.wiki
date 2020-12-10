@@ -4,7 +4,7 @@ This document describes the binary format that Bebop encodes into and out of (th
 First, let's look at how the typed values inside messages are encoded.
 
 ### Numbers, bools, and enums
-Integer types are encoded little-endian, using a fixed number of bytes. For example, the `uint16` value 10 is represented on the wire as `0a 00`.
+Integer types are encoded little-endian, using a fixed number of bytes. For example, the `uint16` value 10 is represented on the wire as `0a 00`. In fact, everything is little-endian in Bebop.
 
 Floating point numbers are also little-endian, encoded in the usual [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) format, as either 4 or 8 bytes.
 
@@ -36,9 +36,9 @@ Recall that a “record” is either a **struct** or a **message**. Encode and d
 The encoding of a **struct** consists of a straightforward concatenation of the encodings of its fields. The fields don't have indices, because structs are never supposed to have new fields added or get old fields deprecated.
 
 ### Messages
-The encoding  of a **message** consists of a `uint32` length, followed by a “body” of that many bytes.
+The encoding of a **message** consists of a `uint32` length, followed by a “body” of that many bytes.
 
-The body consists of a series of “indexed fields”. Fields in a message may be absent, so the indices indicate which fields are or aren't filled in. An indexed field consists of a single byte index, followed by an encoding of that field's type.
+The body consists of a series of “indexed fields”, followed by a final `00` byte. Fields in a message may be absent, so the indices indicate which fields are or aren't filled in. An indexed field consists of a single byte field-index, followed by an encoding of that field's type.
 
 For example, given `message M { 1 -> byte x; 2 -> int16 y; 3 -> int32 z; }` the encoding of `{x=15, z=5}` would be:
 
