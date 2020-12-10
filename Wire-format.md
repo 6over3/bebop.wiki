@@ -1,7 +1,7 @@
 This document describes the binary format that Bebop encodes into and out of (the bytes that go “over the wire”).
 
 ## Values
-First, let's look at how the values inside messages are encoded.
+First, let's look at how the typed values inside messages are encoded.
 
 ### Numbers, bools, and enums
 Integer types are encoded little-endian, using a fixed number of bytes. For example, the `uint16` value 10 is represented on the wire as `0a 00`.
