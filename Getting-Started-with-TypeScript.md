@@ -34,7 +34,7 @@ Or even better, add a [bebop.json](https://github.com/RainwayApp/bebop/wiki/bebo
 ```json
 ...
 "scripts": {
-    "compile-bebop": "bebopc --config"
+    "compile-bebop": "bebopc"
 }
 ...
 ```
