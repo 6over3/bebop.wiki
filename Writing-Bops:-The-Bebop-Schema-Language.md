@@ -69,7 +69,7 @@ The following types are built-ins:
 | Name | Description |
 |---|---|
 | `bool` | A Boolean value, true or false. |
-| `byte` | An unsigned 8-bit integer. |
+| `byte` | An unsigned 8-bit integer. `uint8` is an alias. |
 | `uint16` | An unsigned 16-bit integer. |
 | `int16` | A signed 16-bit integer. |
 | `uint32` | An unsigned 32-bit integer. |
