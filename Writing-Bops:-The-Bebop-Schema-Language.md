@@ -78,6 +78,8 @@ A `union` defines a tagged union of one or more struct/message definitions. Each
 >
 > * Just like with messages, new branches may be added to a union later. When an unrecognized discriminator value is encountered, the length prefix is used to skip over the body, and decoding fails in a way your program may catch.
 
+_**Note:** Unions are currently not yet supported when targeting the Dart programming language._
+
 ### Notes
 When talking about Bebop, the word "**record**" is used to mean "either a `struct`, `message`, or `union`".
 
