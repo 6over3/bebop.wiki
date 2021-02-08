@@ -2,7 +2,7 @@ Bebop schemas are written in the custom Bebop Schema Language, which this page d
 
 ## Definition syntax
 
-A Bebop schema consists of a series of **definitions**, each introduced by a keyword, followed by a name and a description in curly braces. Here is an example schema, demonstrating the three kinds of definition Bebop accepts: 
+A Bebop schema consists of a series of **definitions**, each introduced by a keyword, followed by a name and a description in curly braces. Here is an example schema, demonstrating the kinds of definition Bebop accepts: 
 
 ```c
 enum Instrument {
@@ -20,6 +20,17 @@ message Song {
     1 -> string title;
     2 -> uint16 year;
     3 -> Performer[] performers;
+}
+
+union Album {
+    1 -> struct StudioAlbum {
+        Song[] tracks;
+    }
+    2 -> message LiveAlbum {
+        1 -> Song[] tracks;
+        2 -> string venueName;
+        3 -> date concertDate;
+    }
 }
 ```
 
@@ -57,6 +68,15 @@ A `message` defines an indexed aggregation of fields containing typed values, ea
 > * In the binary representation of a `message`, the message is prefixed with its length, and each field is prefixed with its index.
 >
 > * It's okay to add fields to a `message` with new indices later — in fact, this is the whole point of `message`. (When an unrecognized field index is encountered in the process of decoding a `message`, it is skipped over. This allows for compatibility with versions of your app that use an older version of the schema.)
+
+### Union
+A `union` defines a tagged union of one or more struct/message definitions. Each is preceded by a "discriminator" or "tag" value. This defines a type whose values may assume any _one_ of the aggregate layouts defined inside. It corresponds to something like C++'s [std::variant](https://en.cppreference.com/w/cpp/utility/variant).
+
+> The syntax is: `union U { 1 -> message A { ... }; 2 -> struct B { ... } }`.
+>
+> * The binary representation of a `U` value is then: a length prefix, followed by either (a) a `01` byte followed by an encoding of an `A` message, or (b) a `02` byte followed by an encoding of a `B` struct.
+>
+> * Just like with messages, new branches may be added to a union later. When an unrecognized discriminator value is encountered, the length prefix is used to skip over the body, and decoding fails in a way your program may catch.
 
 ### Notes
 When talking about Bebop, the word "**record**" is used to mean "either a `struct` or a `message`".
