@@ -79,9 +79,11 @@ A `union` defines a tagged union of one or more struct/message definitions. Each
 > * Just like with messages, new branches may be added to a union later. When an unrecognized discriminator value is encountered, the length prefix is used to skip over the body, and decoding fails in a way your program may catch.
 
 ### Notes
-When talking about Bebop, the word "**record**" is used to mean "either a `struct` or a `message`".
+When talking about Bebop, the word "**record**" is used to mean "either a `struct`, `message`, or `union`".
 
-In any definition, `;` is used to delimit items. In a record definition, each field is specified by giving the name of the type of the field, followed by the name of the field, followed by `;`.
+The word "**aggregate**" is used to mean "either a `struct` or a `message`" — as these are direct aggregations of fields (data).
+
+In an aggregate definition, each field is specified by giving the name of the type of the field, followed by the name of the field, followed by `;`.
 
 ## Types
 The following types are built-ins:
