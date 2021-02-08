@@ -30,7 +30,7 @@ Dates are encoded as a `uint64` number of 100 nanosecond units since 00:00:00 UT
 The top two bits of this value are ignored by Bebop. In .NET, they are used to specify whether a date is in UTC or local to the current time zone. But in Bebop, all date-times on the wire are in UTC.
 
 ## Records
-Recall that a “record” is either a **struct** or a **message**. Encode and decode methods are generated for all records. The wire format is a little different between structs and messages:
+Recall that a “record” is either a **struct**, **message** or **union**. Encode and decode methods are generated for all records. The wire format is a little different between them:
 
 ### Structs
 The encoding of a **struct** consists of a straightforward concatenation of the encodings of its fields. The fields don't have indices, because structs are never supposed to have new fields added or get old fields deprecated.
@@ -50,3 +50,10 @@ For example, given `message M { 1 -> byte x; 2 -> int16 y; 3 -> int32 z; }` the 
                 x=15       z=5       end
 
 The body length prefix is necessary for forwards compatibility: if a client parses a message that has a field index it doesn't recognize (because the client is on an old version of a schema that doesn't have this field), it can skip to the end of the message.
+
+### Unions
+The encoding of a **union** consists of a `uint32` length, followed by a `uint8` discriminator, followed by a “body” of _length_ bytes.
+
+The struct or message definition corresponding to the discriminator value is used to decode the body.
+
+Again, the body length prefix is for forwards compatibility: if a client parses a union that has a discriminator it doesn't recognize (because the client is on an old version of a schema that doesn't have this field), it can skip to the end of the message.
