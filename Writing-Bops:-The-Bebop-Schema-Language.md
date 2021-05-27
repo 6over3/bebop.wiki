@@ -5,8 +5,8 @@ Bebop schemas are written in the custom Bebop Schema Language, which this page d
 A Bebop schema consists of a series of **definitions**, each introduced by a keyword. Here is an example schema, demonstrating the kinds of definition Bebop accepts: 
 
 ```c
-const int32 kPianoKeys = 88;
-const guid kImportantProductID = "a3628ec7-28d4-4546-ad4a-f6ebf5375c96";
+const int32 PianoKeys = 88;
+const guid ImportantProductID = "a3628ec7-28d4-4546-ad4a-f6ebf5375c96";
 
 enum Instrument {
     Sax = 0;
