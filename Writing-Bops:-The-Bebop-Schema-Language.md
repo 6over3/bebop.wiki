@@ -2,9 +2,12 @@ Bebop schemas are written in the custom Bebop Schema Language, which this page d
 
 ## Definition syntax
 
-A Bebop schema consists of a series of **definitions**, each introduced by a keyword, followed by a name and a description in curly braces. Here is an example schema, demonstrating the kinds of definition Bebop accepts: 
+A Bebop schema consists of a series of **definitions**, each introduced by a keyword. Here is an example schema, demonstrating the kinds of definition Bebop accepts: 
 
 ```c
+const int32 kPianoKeys = 88;
+const guid kImportantProductID = "a3628ec7-28d4-4546-ad4a-f6ebf5375c96";
+
 enum Instrument {
     Sax = 0;
     Trumpet = 1;
@@ -35,6 +38,11 @@ union Album {
 ```
 
 Let's go over each of these:
+
+### Const
+A `const` definition defines a single typed value. You can't refer to these values in the rest of the Bebop schema, but they come in handy when the parties using your schemas also need to agree on certain application-wide parameters.
+
+Currently, valid `const` types are: boolean, integers, floats (including `inf`, `-inf`, `nan`), strings, and GUIDs.
 
 ### Enum
 An `enum` defines a type that acts as a wrapper around `uint32`, with certain named constants, each having a corresponding underlying integer value. It is used much like an `enum` in C.
@@ -137,3 +145,17 @@ All the compiler does is check that no opcode is used twice, and add something l
 As in many C-like languages, `//` starts a comment until the end of the line, whereas `/*` and `*/` delimit a block comment.
 
 If a comment is placed directly before a field specification (`/* like so */ int32 x;`) or before a definition (`/* like so */ struct S { ... }`), that comment will be copied over as "documentation" to the corresponding bit of generated code.
+
+## Imports
+A Bebop file may include all the definitions of other files, by listing `import` statements at the top of the file.
+
+Such a statement consists of `import`, followed by a quoted relative path.
+
+```
+import "../Schemas/jazz.bop"
+import "more_stuff.bop"
+import "./instruments.bop"
+
+enum Whatever {
+    ...
+```
