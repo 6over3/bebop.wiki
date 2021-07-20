@@ -51,6 +51,15 @@ For example, given `message M { 1 -> byte x; 2 -> int16 y; 3 -> int32 z; }` the 
 
 The body length prefix is necessary for forwards compatibility: if a client parses a message that has a field index it doesn't recognize (because the client is on an old version of a schema that doesn't have this field), it can skip to the end of the message.
 
+The smallest possible message is when all fields are not present, this is encoded as:
+
+    body length  body
+     _________   _
+    /         \ / \
+    01 00 00 00 00
+                \_/
+                end
+
 ### Unions
 The encoding of a **union** consists of a `uint32` length, followed by a `uint8` discriminator, followed by a “body” of _length_ bytes.
 
