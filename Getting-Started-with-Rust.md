@@ -4,8 +4,8 @@ So to get started, add the `bebop` package to your `dependencies` and add `bebop
 
 ```rust
 // build.rs
-
 use bebop_tools as bebop;
+
 fn main() {
     // download the bebop binary automatically and cache it into your target directory
     // it will automatically download the same version as the package you installed
@@ -17,7 +17,7 @@ fn main() {
 }
 ```
 
-Right now `bebop-tools` is pretty bare-bones as far as what it supports, but at least with auto-downloading it should help with automation if not do it for you.
+Right now `bebop-tools` is pretty bare-bones as far as what it supports, but at least with auto-downloading it should help with automation&mdash;if not do it for you.
 
 Now assuming you have the schema
 ```c
