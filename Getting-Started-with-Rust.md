@@ -20,7 +20,7 @@ fn main() {
 Right now `bebop-tools` is pretty bare-bones as far as what it supports, but at least with auto-downloading it should help with automation if not do it for you.
 
 Now assuming you have the schema
-```bebop
+```c
 // schemas/mystruct.bop
 struct MyStruct {
   int32 a;
