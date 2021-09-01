@@ -14,6 +14,7 @@ First, you write _schemas_ describing the records in your distributed or network
 ## Getting started
 * [[Installing the compiler]]
 * [[Getting started with .NET]]
+* [[Getting started with Rust]]
 * [[Getting started with TypeScript]]
 
 ## Documentation
