@@ -55,6 +55,22 @@ An `enum` defines a type that acts as a wrapper around `uint32`, with certain na
 >
 > * You're free to add new constants to an `enum` at any point in the future.
 
+#### Flags enum
+By default, a Bebop enum type is _not_ supposed to represent any underlying values _outside_ of the ones listed.
+
+If you want a more C-like, bitflags-like behavior, add a `[flags]` attribute before the enum:
+
+```
+[flags]
+enum Permissions {
+  Read = 0x01;
+  Write = 0x02;
+  Comment = 0x04;
+}
+```
+
+Defined this way, `Permissions` values like `0` (no permissions) and `3` (`Read` + `Write`) are valid too.
+
 ### Struct
 A `struct` defines an aggregation of "fields", containing typed values in a fixed order. All values are always present. It is used much like a `struct` in C.
 
