@@ -63,9 +63,9 @@ If you want a more C-like, bitflags-like behavior, add a `[flags]` attribute bef
 ```
 [flags]
 enum Permissions {
-  Read = 0x01;
-  Write = 0x02;
-  Comment = 0x04;
+    Read = 0x01;
+    Write = 0x02;
+    Comment = 0x04;
 }
 ```
 
