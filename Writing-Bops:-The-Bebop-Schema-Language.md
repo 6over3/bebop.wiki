@@ -60,7 +60,7 @@ By default, a Bebop enum type is _not_ supposed to represent any underlying valu
 
 If you want a more C-like, bitflags-like behavior, add a `[flags]` attribute before the enum:
 
-```
+```c
 [flags]
 enum Permissions {
     Read = 0x01;
