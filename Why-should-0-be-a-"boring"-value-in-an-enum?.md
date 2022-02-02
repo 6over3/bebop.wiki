@@ -17,7 +17,7 @@ But why?
 This warning was inspired by news of the [OMIGOD vulnerability](https://blog.wiz.io/omigod-critical-vulnerabilities-in-omi-azure/), where an attacker could achieve root privileges because of a bug involving an uninitialized "`authInfo`" struct in a C program.
 
 Before [this fix](https://github.com/microsoft/omi/commit/4ce2cf1cb0aa656b8eb934c5acc3f4d6a6796bfa#diff-82eb9e2af56b992b6489a56d3c847b7646c7864baa4bea27d3e05122b6d9cc88R1466
-), the uninitialized `pid` and `gid` values were filled with… zero. (The memory here was allocated by `calloc`.) And `pid=0` `gid=0` happens to mean "root"!
+), the uninitialized `uid` and `gid` values were filled with… zero. (The memory here was allocated by `calloc`.) And `uid=0` `gid=0` happens to mean "root"!
 
 This sort of bug is easy to write, and OMIGOD is far from an isolated incident. As long as there are popular languages where it's easy for memory to accidentally be zeroed out, we believe there's a security benefit in ensuring that `0` always means something _boring_.
 
